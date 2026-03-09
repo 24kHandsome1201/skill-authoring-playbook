@@ -69,6 +69,60 @@ A good description should answer:
 - what files, tools, or domains does it cover
 - what should it not cover if confusion is likely
 
+## Local skill audit checklist
+
+### Folder contract
+- folder name is kebab-case
+- file is exactly `SKILL.md`
+- no `README.md` inside the skill folder
+- optional directories are used intentionally, not by habit
+
+### Frontmatter review
+- `name` matches folder name
+- description contains both what and when
+- trigger phrases sound like real user language
+- scope is specific enough to avoid accidental triggering
+
+### Body review
+- opening section tells the agent how to operate
+- critical rules appear near the top
+- examples are realistic rather than generic
+- troubleshooting covers likely breakpoints
+- references are linked directly from `SKILL.md`
+
+### Resource review
+- long background material is moved to `references/`
+- repeated deterministic tasks are moved to `scripts/`
+- templates or boilerplate are moved to `assets/`
+- no duplicated content across files unless repetition is intentional and critical
+
+## Upgrade decision tree
+
+### If the skill under-triggers
+- add realistic trigger phrases
+- mention concrete file types, systems, or domains
+- replace abstract claims with user outcomes
+
+### If the skill over-triggers
+- narrow the domain
+- state exclusions explicitly
+- replace vague verbs like help, manage, support with concrete tasks
+
+### If execution is inconsistent
+- move critical instructions upward
+- replace vague guidance with checklists
+- add validation or helper scripts for fragile logic
+
+### If the file is bloated
+- shrink `SKILL.md`
+- move long examples and deep detail into `references/`
+- keep only always-needed instructions in the main file
+
+### If distribution is weak
+- add repo-level README
+- provide install path and zip instructions
+- package only the actual skill folder for upload
+
 ## Quick validation checklist
 
 ### Before drafting
@@ -92,20 +146,3 @@ A good description should answer:
 - functional workflow works end to end
 - large detail is moved out of SKILL.md
 - no README is inside the skill folder
-
-## Tuning rules
-
-### If the skill under-triggers
-- add more realistic trigger phrases
-- mention relevant file types or systems
-- clarify the exact user outcome
-
-### If the skill over-triggers
-- narrow the domain
-- state exclusions explicitly
-- replace vague verbs like help or manage with concrete tasks
-
-### If execution is inconsistent
-- bring critical rules higher in the file
-- replace vague guidance with checklists
-- convert fragile logic into scripts when possible
