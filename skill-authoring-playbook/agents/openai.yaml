@@ -1,0 +1,4 @@
+interface:
+  display_name: "Skill Authoring Playbook"
+  short_description: "Create and refine reusable AI skills."
+  default_prompt: "Use this skill to create, convert, review, validate, and package reusable AI skills from workflows, guides, or domain processes."
